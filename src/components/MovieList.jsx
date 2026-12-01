@@ -38,9 +38,9 @@ const slideLeft=(element)=>{
     <div ref={elementRef} className='flex overflow-x-auto scrollbar-hide
      gap-8 scroll-smooth pt-5 px-3 pb-5'>
 {movieList.map((item,index)=>(
-    <>
+    <React.Fragment key={item.id}>
    {index_%3==0?<HrMovieCard movie={item}/> : <MovieCard movie={item}/>}
-    </>
+    </React.Fragment>
 ))}
     </div>
 

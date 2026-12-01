@@ -39,24 +39,24 @@ function Header() {
   ];
 
   return (
-    <div className="px-7 py-4 flex justify-between">
-    <div className="flex text-center gap-8">
+    <div className="px-4 md:px-7 py-3 md:py-4 flex items-center justify-between gap-3">
+    <div className="flex items-center text-center gap-3 md:gap-8">
 
       <img src={logo} className="w-[100px] object-cover md:w-[115px]" />
-      <div className="hidden md:flex text-center gap-8">
+      <div className="hidden md:flex items-center text-center gap-3 md:gap-8">
       {menu.map((item) => (
-        <HeaderItem name={item.name} Icon={item.icon} />
+        <HeaderItem key={item.name} name={item.name} Icon={item.icon} />
       ))}
       </div>
-      <div className="md:hidden flex text-center gap-5">
+      <div className="md:hidden flex items-center text-center gap-3">
       {menu.map((item,index) =>index<3&&(
-        <HeaderItem name={''} Icon={item.icon} />
+        <HeaderItem key={item.name} name={''} Icon={item.icon} />
       ))}
-      <div className="md:hidden py-4" onClick={()=>setToggle(!toggle)}>
+      <div className="md:hidden py-4 relative" onClick={()=>setToggle(!toggle)}>
         <HeaderItem name={''} Icon={HiDotsVertical}/>
-       {toggle?  <div className="absolute mt-3 bg-[#121212] border-[1px] p-3 border-gray-700 px-5 py-4">
+       {toggle?  <div className="absolute right-0 top-10 mt-1 z-50 min-w-max bg-[#121212] border border-gray-700 px-3 py-2 rounded-lg shadow-xl">
         {menu.map((item,index) =>index>2&&(
-        <HeaderItem name={item.name} Icon={item.icon} />
+        <HeaderItem key={item.name} name={item.name} Icon={item.icon} />
       ))} 
         </div>:null}
       </div>
